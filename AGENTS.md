@@ -22,7 +22,7 @@ Components in `src/components/`: `NavBar`, `HeroSection`, `SkillsSection`, `Proj
 
 - `@/` alias → `src/` (configured in `vite.config.js` + `jsconfig.json`)
 - Plain JS, no TypeScript
-- Projects data-driven in `ProjectSection.vue` — edit the array to update
+- Projects data lives in `src/data/projects.js` (array of `{ title, description, tech, liveLink, codeLink, image, featured }`); `ProjectSection.vue` renders it and hides non-`featured` entries behind a "Show all" toggle
 - Scoped CSS per component, CSS custom properties in `src/assets/main.css` (dark theme)
 - No CI, no pre-commit hooks
 

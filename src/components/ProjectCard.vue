@@ -1,5 +1,7 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   title: String,
   description: String,
   tech: Array,
@@ -7,16 +9,43 @@ defineProps({
   codeLink: String,
   image: String,
 })
+
+const initials = computed(() =>
+  (props.title || '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase(),
+)
 </script>
 
 <template>
   <div class="project-card">
     <div class="image-wrapper">
-      <img :src="image" :alt="title" loading="lazy" />
+      <img v-if="image" :src="image" :alt="title" loading="lazy" decoding="async" />
+      <div v-else class="image-fallback" aria-hidden="true">
+        <span>{{ initials }}</span>
+      </div>
+
       <div class="overlay">
         <div class="links">
-          <a :href="liveLink" target="_blank" class="btn primary" v-if="liveLink">Live Demo</a>
-          <a :href="codeLink" target="_blank" class="btn secondary" v-if="codeLink">View Code</a>
+          <a
+            :href="liveLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn primary"
+            v-if="liveLink"
+            >Live Demo</a
+          >
+          <a
+            :href="codeLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn secondary"
+            v-if="codeLink"
+            >View Code</a
+          >
         </div>
       </div>
     </div>
@@ -56,6 +85,7 @@ defineProps({
   position: relative;
   overflow: hidden;
   height: 220px;
+  background: var(--bg-color);
 }
 
 .project-card img {
@@ -67,6 +97,22 @@ defineProps({
 
 .project-card:hover img {
   transform: scale(1.05);
+}
+
+.image-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #4f46e5 0%, #a855f7 100%);
+}
+
+.image-fallback span {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.05em;
 }
 
 .overlay {
@@ -83,7 +129,8 @@ defineProps({
   transition: opacity 0.3s ease;
 }
 
-.project-card:hover .overlay {
+.project-card:hover .overlay,
+.project-card:focus-within .overlay {
   opacity: 1;
 }
 
@@ -132,13 +179,20 @@ p {
   transition: transform 0.3s ease;
 }
 
-.project-card:hover .links {
+.project-card:hover .links,
+.project-card:focus-within .links {
   transform: translateY(0);
 }
 
 .btn.primary {
   padding: 0.6rem 1.2rem;
   font-size: 0.9rem;
+  background: var(--primary-hover);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #4338ca;
 }
 
 .btn.secondary {
@@ -151,5 +205,24 @@ p {
 
 .btn.secondary:hover {
   background: var(--text-secondary);
+}
+
+/* Touch devices have no hover: keep the project links reachable. */
+@media (hover: none) {
+  .overlay {
+    opacity: 1;
+    align-items: flex-end;
+    padding-bottom: 1rem;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0) 55%);
+  }
+
+  .links {
+    transform: translateY(0);
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
 }
 </style>

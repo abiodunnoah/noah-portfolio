@@ -1,35 +1,12 @@
 <script setup>
+import { computed, ref } from 'vue'
 import ProjectCard from './ProjectCard.vue'
+import { projects } from '@/data/projects'
 
-const projects = [
-  {
-    title: 'Movie Discovery App',
-    description:
-      'A movie discovery app that lets users browse movies, view details, and save favorites using Firebase authentication.',
-    tech: ['Vue 3', 'Pinia', 'Firebase', 'API'],
-    liveLink: 'https://moviesdiscoveryapp.netlify.app/',
-    codeLink: 'https://github.com/abiodunnoah/movie-discovery-app',
-    image: '/images/Movie Discovery.png',
-  },
-  {
-    title: 'ShopCo E-commerce',
-    description:
-      'A modern e-commerce frontend with product listing, cart, checkout flow, and order history.',
-    tech: ['Vue 3', 'LocalStorage', 'CSS', 'Pinia', 'Firebase'],
-    liveLink: 'https://shopc0-app.netlify.app/',
-    codeLink: 'https://github.com/abiodunnoah/Shop.co',
-    image: '/images/ShopCo.png',
-  },
-  {
-    title: 'Weather App',
-    description:
-      'A clean weather app that fetches real-time data using a public API with Vue Suspense and watchers.',
-    tech: ['Vue 3', 'API', 'Suspense'],
-    liveLink: 'https://weatherr-check-app.netlify.app/',
-    codeLink: 'https://github.com/abiodunnoah/weather-app',
-    image: '/images/Weather App.png',
-  },
-]
+const showAll = ref(false)
+
+const featuredCount = computed(() => projects.filter((project) => project.featured).length)
+const hiddenCount = computed(() => projects.length - featuredCount.value)
 </script>
 
 <template>
@@ -41,9 +18,24 @@ const projects = [
         <ProjectCard
           v-for="(project, i) in projects"
           :key="project.title"
-          v-bind="project"
-          :class="`reveal reveal-delay-${i + 1}`"
+          :title="project.title"
+          :description="project.description"
+          :tech="project.tech"
+          :live-link="project.liveLink"
+          :code-link="project.codeLink"
+          :image="project.image"
+          :class="[
+            'reveal',
+            `reveal-delay-${(i % 4) + 1}`,
+            { 'is-hidden': !showAll && !project.featured },
+          ]"
         />
+      </div>
+
+      <div v-if="hiddenCount" class="projects-more reveal reveal-delay-2">
+        <button class="btn secondary" :aria-expanded="showAll" @click="showAll = !showAll">
+          {{ showAll ? 'Show fewer projects' : `Show all ${projects.length} projects` }}
+        </button>
       </div>
     </div>
   </section>
@@ -59,5 +51,25 @@ const projects = [
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2.5rem;
+}
+
+.projects-grid :deep(.is-hidden) {
+  display: none;
+}
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.projects-more .btn {
+  padding: 0.9rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .projects-more .btn {
+    width: 100%;
+  }
 }
 </style>
