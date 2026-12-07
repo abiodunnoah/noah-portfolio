@@ -137,7 +137,10 @@ const handleSubmit = async (e) => {
             </div>
             <div class="details">
               <h3>LinkedIn</h3>
-              <a href="https://www.linkedin.com/in/abiodun-ajao-14644326a" target="_blank"
+              <a
+                href="https://www.linkedin.com/in/abiodun-ajao-14644326a"
+                target="_blank"
+                rel="noopener noreferrer"
                 >View Profile</a
               >
             </div>
@@ -192,7 +195,11 @@ const handleSubmit = async (e) => {
 
         <div class="contact-links reveal">
           <a href="mailto:ajaoolasco@gmail.com" class="btn primary">Send an Email</a>
-          <a href="https://github.com/abiodunnoah" target="_blank" class="btn secondary"
+          <a
+            href="https://github.com/abiodunnoah"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn secondary"
             >GitHub Profile</a
           >
         </div>
@@ -356,14 +363,14 @@ const handleSubmit = async (e) => {
 }
 
 .btn.primary {
-  background: var(--primary);
+  background: var(--primary-hover);
   color: white;
   padding: 1rem 2rem;
   font-size: 1.1rem;
 }
 
 .btn.primary:hover {
-  background: var(--primary-hover);
+  background: #4338ca;
 }
 
 .btn.secondary {

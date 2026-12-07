@@ -31,8 +31,9 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <a class="skip-link" href="#main">Skip to content</a>
   <NavBar />
-  <main>
+  <main id="main" tabindex="-1">
     <HeroSection />
     <hr class="section-divider" />
     <SkillsSection />
@@ -62,6 +63,22 @@ onUnmounted(() => {
 </template>
 
 <style>
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--primary-hover);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
 .back-to-top {
   position: fixed;
   bottom: 2rem;

@@ -13,7 +13,11 @@
 
       <div class="buttons">
         <a href="#projects" class="btn primary">View Projects</a>
-        <a href="/Ajao%20Abiodun%20N.%20-%20Resume.pdf" class="btn secondary" target="_blank"
+        <a
+          href="/Ajao%20Abiodun%20N.%20-%20Resume.pdf"
+          class="btn secondary"
+          target="_blank"
+          rel="noopener noreferrer"
           >Download Resume</a
         >
       </div>
@@ -73,21 +77,21 @@ p {
 }
 
 .btn.primary {
-  background: var(--primary);
+  background: var(--primary-hover);
   color: white;
   box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
 }
 
 .btn.primary:hover {
-  background: var(--primary-hover);
+  background: #4338ca;
   transform: translateY(-2px);
   box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.5);
 }
 
 .btn.secondary {
   background: transparent;
-  border: 2px solid var(--primary);
-  color: var(--primary);
+  border: 2px solid var(--primary-light);
+  color: var(--primary-light);
 }
 
 .btn.secondary:hover {

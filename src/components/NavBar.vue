@@ -1,8 +1,10 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
+const toggleRef = ref(null)
+const navLinksRef = ref(null)
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 50
@@ -14,9 +16,23 @@ const toggleMenu = () => {
 }
 
 const closeMenu = () => {
+  if (!isMenuOpen.value) return
   isMenuOpen.value = false
   document.body.style.overflow = ''
 }
+
+// Move focus into the drawer when it opens and back to the toggle when it closes.
+watch(
+  isMenuOpen,
+  (open) => {
+    if (open) {
+      navLinksRef.value?.querySelector('a')?.focus({ preventScroll: true })
+    } else if (navLinksRef.value?.contains(document.activeElement)) {
+      toggleRef.value?.focus({ preventScroll: true })
+    }
+  },
+  { flush: 'post' },
+)
 
 const scrollToSection = (id) => {
   closeMenu()
@@ -41,23 +57,25 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <nav :class="['navbar', { scrolled: isScrolled }]">
+  <nav :class="['navbar', { scrolled: isScrolled }]" aria-label="Primary">
     <div class="container nav-content">
       <span class="logo-text">Ajao Noah</span>
 
       <button
+        ref="toggleRef"
         class="hamburger"
         :class="{ open: isMenuOpen }"
         @click="toggleMenu"
         aria-label="Toggle navigation"
-        aria-expanded="isMenuOpen"
+        aria-controls="primary-nav"
+        :aria-expanded="isMenuOpen"
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <ul class="nav-links" :class="{ open: isMenuOpen }">
+      <ul id="primary-nav" ref="navLinksRef" class="nav-links" :class="{ open: isMenuOpen }">
         <li><a href="#hero" @click.prevent="scrollToSection('hero')">Home</a></li>
         <li><a href="#skills" @click.prevent="scrollToSection('skills')">Skills</a></li>
         <li><a href="#projects" @click.prevent="scrollToSection('projects')">Projects</a></li>
@@ -66,7 +84,7 @@ onUnmounted(() => {
       </ul>
     </div>
 
-    <div v-if="isMenuOpen" class="backdrop" @click="closeMenu" @keydown="closeMenu"></div>
+    <div v-if="isMenuOpen" class="backdrop" aria-hidden="true" @click="closeMenu"></div>
   </nav>
 </template>
 
@@ -201,12 +219,20 @@ onUnmounted(() => {
     background: var(--card-bg);
     border-left: 1px solid var(--card-border);
     transform: translateX(100%);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+    /* Hide only after the slide-out finishes, but show immediately on open. */
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.35s;
     z-index: 1050;
   }
 
   .nav-links.open {
     transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
   }
 
   .nav-links a {
