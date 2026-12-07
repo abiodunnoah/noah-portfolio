@@ -32,176 +32,104 @@ const handleSubmit = async (e) => {
 </script>
 
 <template>
-  <section id="contact" class="contact">
+  <section id="contact" class="section contact">
     <div class="container">
-      <div class="contact-content">
-        <h2 class="section-title reveal">Get In Touch</h2>
-
-        <p class="contact-message reveal reveal-delay-1">
-          I'm currently open to new opportunities. Whether you have a question or just want to say
-          hi, I'll try my best to get back to you!
-        </p>
-
-        <div class="contact-info reveal reveal-delay-2">
-          <div class="contact-item">
-            <div class="icon-box">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </div>
-            <div class="details">
-              <h3>Email</h3>
-              <a href="mailto:ajaoolasco@gmail.com">ajaoolasco@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="icon-box">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                />
-              </svg>
-            </div>
-            <div class="details">
-              <h3>Phone</h3>
-              <a href="tel:+2349036013474">+234 903 601 3474</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="icon-box">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-            <div class="details">
-              <h3>Location</h3>
-              <span>Ibadan, Nigeria</span>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="icon-box">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </div>
-            <div class="details">
-              <h3>LinkedIn</h3>
-              <a
-                href="https://www.linkedin.com/in/abiodun-ajao-14644326a"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Profile</a
-              >
-            </div>
-          </div>
+      <header class="section-head">
+        <div class="section-head-left">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title">Let's <em>talk</em></h2>
         </div>
+        <p class="section-note">
+          Open to full-time and contract work. I usually reply within a day.
+        </p>
+      </header>
 
-        <!-- Netlify contact form -->
-        <form
-          v-if="!submitted"
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          class="contact-form reveal reveal-delay-3"
-          @submit.prevent="handleSubmit"
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <p hidden>
-            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+      <div class="contact-grid">
+        <div class="contact-side">
+          <p class="blurb">
+            Have a project, a role, or just a question? Use the form, or email me directly. Either
+            reaches me.
           </p>
 
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" required placeholder="Your name" />
-          </div>
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:ajaoolasco@gmail.com">ajaoolasco@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+2349036013474">+234 903 601 3474</a></dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Ibadan, Nigeria · WAT (UTC+1)</dd>
+            </div>
+            <div>
+              <dt>Elsewhere</dt>
+              <dd class="social">
+                <a
+                  href="https://www.linkedin.com/in/abiodun-ajao-14644326a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn ↗</a
+                >
+                <a href="https://github.com/abiodunnoah" target="_blank" rel="noopener noreferrer"
+                  >GitHub ↗</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </div>
 
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" required placeholder="you@example.com" />
-          </div>
-
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              required
-              placeholder="What's on your mind?"
-            ></textarea>
-          </div>
-
-          <button type="submit" class="btn primary submit-btn" :disabled="submitting">
-            {{ submitting ? 'Sending…' : 'Send Message' }}
-          </button>
-          <p v-if="error" class="form-error" role="alert">{{ error }}</p>
-        </form>
-
-        <p v-else class="thanks" role="status">
-          Thanks for reaching out! I'll get back to you soon.
-        </p>
-
-        <div class="contact-links reveal">
-          <a href="mailto:ajaoolasco@gmail.com" class="btn primary">Send an Email</a>
-          <a
-            href="https://github.com/abiodunnoah"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn secondary"
-            >GitHub Profile</a
+        <div class="form-wrap">
+          <!-- Netlify contact form -->
+          <form
+            v-if="!submitted"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="contact-form reveal reveal-delay-2"
+            @submit.prevent="handleSubmit"
           >
+            <input type="hidden" name="form-name" value="contact" />
+            <p hidden>
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <div class="row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+
+            <div class="form-foot">
+              <button type="submit" class="btn primary submit-btn" :disabled="submitting">
+                {{ submitting ? 'Sending…' : 'Send message' }}
+              </button>
+              <p class="fine-print">No newsletter, just a reply.</p>
+            </div>
+
+            <p v-if="error" class="form-error" role="alert">{{ error }}</p>
+          </form>
+
+          <div v-else class="thanks" role="status">
+            <span class="thanks-mark" aria-hidden="true">✓</span>
+            <h3>Message sent</h3>
+            <p>Thanks for reaching out. I'll get back to you within a day.</p>
+            <button class="link" type="button" @click="submitted = false">Send another</button>
+          </div>
         </div>
       </div>
     </div>
@@ -210,199 +138,187 @@ const handleSubmit = async (e) => {
 
 <style scoped>
 .contact {
-  padding: 8rem 0;
-  text-align: center;
-  background: var(--bg-color);
+  background: transparent;
 }
 
-.contact-content {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.contact-message {
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin-bottom: 6rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ─── Contact Info Grid ─── */
-.contact-info {
+.contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
-  text-align: left;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  transition: transform 0.3s ease;
-}
-
-.contact-item:hover {
-  transform: translateY(-5px);
-  border-color: var(--primary);
-}
-
-.icon-box {
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--primary);
-  padding: 0.8rem;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.details h3 {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
+.blurb {
+  max-width: 34ch;
   color: var(--text-secondary);
-  margin-bottom: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+.contact-list {
+  border-top: 1px solid var(--line);
+}
+
+.contact-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--text-faint);
 }
 
-.details a,
-.details span {
+dd {
+  font-size: 0.9375rem;
   color: var(--text-primary);
-  font-weight: 500;
-  font-size: 1rem;
+  text-align: right;
 }
 
-.details a:hover {
-  color: var(--primary);
+dd a {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
 }
 
-/* ─── Contact Form ─── */
+dd a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.social {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ─── Form ─── */
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 3rem;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: left;
+  gap: 1.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .form-group label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--text-faint);
 }
 
 .form-group input,
 .form-group textarea {
-  padding: 0.8rem 1rem;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 8px;
+  width: 100%;
+  padding: 0.65rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s var(--ease);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: var(--primary);
+  border-bottom-color: var(--accent);
   outline: none;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--text-secondary);
-  opacity: 0.6;
+.form-group textarea {
+  resize: vertical;
+  min-height: 7rem;
 }
 
-.form-error {
-  color: #f87171;
-  font-size: 0.9rem;
-}
-
-.thanks {
-  font-size: 1.3rem;
-  color: var(--text-accent);
-  margin: 3rem 0;
-}
-
-.submit-btn {
-  align-self: flex-start;
+.form-foot {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
 }
 
 .submit-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-/* ─── Bottom links ─── */
-.contact-links {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
+.fine-print {
+  font-size: 0.75rem;
+  color: var(--text-faint);
 }
 
-.btn.primary {
-  background: var(--primary-hover);
-  color: white;
-  padding: 1rem 2rem;
+.form-error {
+  color: #ff9b8a;
+  font-size: 0.875rem;
+}
+
+/* ─── Success ─── */
+.thanks {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  background: var(--surface);
+}
+
+.thanks-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 1.1rem;
 }
 
-.btn.primary:hover {
-  background: #4338ca;
+.thanks h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
 }
 
-.btn.secondary {
-  border: 1px solid var(--text-secondary);
-  color: var(--text-primary);
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
+.thanks p {
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
 }
 
-.btn.secondary:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+.thanks .link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  cursor: pointer;
+  font-family: var(--font-body);
+  padding: 0 0 2px;
 }
 
-@media (max-width: 768px) {
-  .contact-info {
+@media (max-width: 860px) {
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
-  .contact-links {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .btn {
-    width: 100%;
-    text-align: center;
-  }
-
-  .submit-btn {
-    align-self: stretch;
-    text-align: center;
+  .row {
+    grid-template-columns: 1fr;
   }
 }
 </style>

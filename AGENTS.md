@@ -4,13 +4,13 @@ Vue 3 + Vite single-page portfolio. No router, no store, no tests.
 
 ## Commands
 
-| Command | Action |
-|---|---|
-| `npm run dev` | Dev server (hot reload) |
-| `npm run build` | Production build → `dist/` |
-| `npm run preview` | Preview production build |
-| `npm run lint` | ESLint flat config (auto-fix + cache) |
-| `npm run format` | Prettier on `src/` (`--experimental-cli`) |
+| Command           | Action                                    |
+| ----------------- | ----------------------------------------- |
+| `npm run dev`     | Dev server (hot reload)                   |
+| `npm run build`   | Production build → `dist/`                |
+| `npm run preview` | Preview production build                  |
+| `npm run lint`    | ESLint flat config (auto-fix + cache)     |
+| `npm run format`  | Prettier on `src/` (`--experimental-cli`) |
 
 Run `lint` then `format` before committing.
 
@@ -22,8 +22,11 @@ Components in `src/components/`: `NavBar`, `HeroSection`, `SkillsSection`, `Proj
 
 - `@/` alias → `src/` (configured in `vite.config.js` + `jsconfig.json`)
 - Plain JS, no TypeScript
-- Projects data lives in `src/data/projects.js` (array of `{ title, description, tech, liveLink, codeLink, image, featured }`); `ProjectSection.vue` renders it and hides non-`featured` entries behind a "Show all" toggle
-- Scoped CSS per component, CSS custom properties in `src/assets/main.css` (dark theme)
+- Projects data lives in `src/data/projects.js` (array of `{ title, description, tech, liveLink, codeLink, image, featured }`); `ProjectSection.vue` renders `featured` cards in a 2-column grid and the rest as rows behind a "Show N more" toggle
+- Scoped CSS per component, CSS custom properties in `src/assets/main.css`
+- Design system: warm near-black surfaces (`--bg-color`, `--surface`), warm ink (`--text-primary/secondary/faint`), a single amber accent (`--accent`), and one serif display face. Section headings follow the `header.section-head` + `p.eyebrow` + `h2.section-title` pattern
+- Fonts are self-hosted in `public/fonts/` (Instrument Serif + Inter Tight) and declared with `@font-face` in `main.css`; no Google Fonts request at runtime
+- `NavBar` uses an IntersectionObserver to mark the active section (`aria-current`), and moves focus into the mobile drawer on open and back to the toggle on close
 - No CI, no pre-commit hooks
 
 ## Conventions
@@ -36,7 +39,7 @@ Components in `src/components/`: `NavBar`, `HeroSection`, `SkillsSection`, `Proj
 
 ## Public directory
 
-`public/` contains favicons, webmanifest, CV PDF (`Ajao Abiodun N. - CV.pdf`), project images (`public/images/`), and `about.txt` (content source for AboutSection).
+`public/` contains favicons, webmanifest, CV PDF (`Ajao Abiodun N. - CV.pdf`), project images (`public/images/`), self-hosted fonts (`public/fonts/`), the social card (`og-image.png`), and `about.txt` (content source for AboutSection).
 
 ## Deploy
 

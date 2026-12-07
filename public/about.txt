@@ -1,9 +1,9 @@
-I'm Noah — a frontend developer based in Ibadan, Nigeria, with a thing for clean interfaces
+I'm Noah, a frontend developer based in Ibadan, Nigeria, with a thing for clean interfaces
 and Vue 3. I build stuff that actually works.
 
-Before I got into development, I worked admin and remote support roles. Those taught me
+Before I got into development, I worked admin and remote support roles. They taught me
 how to communicate clearly, pay attention to the small stuff, and stay organized when
-things get messy — skills that carry right over into writing components and wrangling
+things get messy. Those habits carry right over into writing components and wrangling
 Firebase.
 
 Outside of coding, I'm probably reading about design systems, trying to improve my

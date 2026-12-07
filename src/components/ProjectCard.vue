@@ -8,6 +8,7 @@ const props = defineProps({
   liveLink: String,
   codeLink: String,
   image: String,
+  index: Number,
 })
 
 const initials = computed(() =>
@@ -18,211 +19,175 @@ const initials = computed(() =>
     .join('')
     .toUpperCase(),
 )
+
+const indexLabel = computed(() => (props.index ? String(props.index).padStart(2, '0') : ''))
 </script>
 
 <template>
-  <div class="project-card">
-    <div class="image-wrapper">
+  <article class="project-card">
+    <component
+      :is="liveLink || codeLink ? 'a' : 'div'"
+      :href="liveLink || codeLink || undefined"
+      :target="liveLink || codeLink ? '_blank' : undefined"
+      :rel="liveLink || codeLink ? 'noopener noreferrer' : undefined"
+      class="cover"
+      :aria-label="liveLink || codeLink ? `${title} (opens in a new tab)` : undefined"
+    >
       <img v-if="image" :src="image" :alt="title" loading="lazy" decoding="async" />
-      <div v-else class="image-fallback" aria-hidden="true">
-        <span>{{ initials }}</span>
+      <div v-else class="fallback" aria-hidden="true">{{ initials }}</div>
+    </component>
+
+    <div class="body">
+      <div class="head">
+        <h3>{{ title }}</h3>
+        <span v-if="indexLabel" class="index">{{ indexLabel }}</span>
       </div>
 
-      <div class="overlay">
+      <p>{{ description }}</p>
+
+      <div class="foot">
+        <ul class="tech" :aria-label="`Built with ${tech?.join(', ')}`">
+          <li v-for="item in tech" :key="item">{{ item }}</li>
+        </ul>
+
         <div class="links">
-          <a
-            :href="liveLink"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn primary"
-            v-if="liveLink"
-            >Live Demo</a
-          >
-          <a
-            :href="codeLink"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn secondary"
-            v-if="codeLink"
-            >View Code</a
-          >
+          <a v-if="liveLink" :href="liveLink" target="_blank" rel="noopener noreferrer">Live ↗</a>
+          <a v-if="codeLink" :href="codeLink" target="_blank" rel="noopener noreferrer">Code ↗</a>
         </div>
       </div>
     </div>
-
-    <div class="content">
-      <h3>{{ title }}</h3>
-      <p>{{ description }}</p>
-
-      <div class="tech-list">
-        <span v-for="item in tech" :key="item" class="tech-tag">{{ item }}</span>
-      </div>
-    </div>
-  </div>
+  </article>
 </template>
 
 <style scoped>
 .project-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  height: 100%;
+  min-width: 0;
 }
 
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  border-color: var(--primary);
-}
-
-.image-wrapper {
-  position: relative;
+.cover {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   overflow: hidden;
-  height: 220px;
-  background: var(--bg-color);
+  background: var(--surface-2);
+  transition: border-color 0.3s var(--ease);
 }
 
-.project-card img {
+.cover:hover {
+  border-color: var(--line-strong);
+}
+
+.cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.7s var(--ease);
 }
 
-.project-card:hover img {
-  transform: scale(1.05);
+.cover:hover img {
+  transform: scale(1.025);
 }
 
-.image-fallback {
-  width: 100%;
-  height: 100%;
+.fallback {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #4f46e5 0%, #a855f7 100%);
-}
-
-.image-fallback span {
-  font-family: var(--font-heading);
-  font-size: 3rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  letter-spacing: 0.05em;
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(15, 23, 42, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  background: linear-gradient(140deg, #1b1a17, #2a2418);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 0.04em;
 }
 
-.project-card:hover .overlay,
-.project-card:focus-within .overlay {
-  opacity: 1;
+.body {
+  padding-top: 1rem;
 }
 
-.content {
-  padding: 1.5rem;
+.head {
   display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 h3 {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
-p {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-  flex-grow: 1;
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
 }
 
-.tech-list {
+p {
+  margin: 0.5rem 0 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--text-faint);
 }
 
-.tech-tag {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-accent);
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  font-family: var(--font-body);
+.tech li + li::before {
+  content: '·';
+  margin-right: 0.75rem;
+  color: var(--line-strong);
 }
 
 .links {
   display: flex;
-  gap: 1rem;
-  transform: translateY(20px);
-  transition: transform 0.3s ease;
+  gap: 1.1rem;
+  margin-left: auto;
 }
 
-.project-card:hover .links,
-.project-card:focus-within .links {
-  transform: translateY(0);
+.links a {
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+  white-space: nowrap;
 }
 
-.btn.primary {
-  padding: 0.6rem 1.2rem;
-  font-size: 0.9rem;
-  background: var(--primary-hover);
-  color: #fff;
+.links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
-.btn.primary:hover {
-  background: #4338ca;
-}
-
-.btn.secondary {
-  padding: 0.6rem 1.2rem;
-  font-size: 0.9rem;
-  background: white;
-  color: var(--bg-color);
-  border: none;
-}
-
-.btn.secondary:hover {
-  background: var(--text-secondary);
-}
-
-/* Touch devices have no hover: keep the project links reachable. */
-@media (hover: none) {
-  .overlay {
-    opacity: 1;
-    align-items: flex-end;
-    padding-bottom: 1rem;
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0) 55%);
+@media (max-width: 560px) {
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .links {
-    transform: translateY(0);
-  }
-
-  .btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
+    margin-left: 0;
   }
 }
 </style>
