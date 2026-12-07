@@ -10,14 +10,29 @@
     <meta property="og:description" content="Frontend developer specializing in Vue 3, crafting fast, modern web applications. Based in Ibadan, Nigeria." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://noahportfolioo.netlify.app/" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://noahportfolioo.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ajao Abiodun — Frontend Developer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://noahportfolioo.netlify.app/og-image.png" />
+    <link rel="canonical" href="https://noahportfolioo.netlify.app/" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
+    <!-- Static copy of the contact form so Netlify detects it at build time.
+         The form is rendered client-side by Vue; Netlify only scans static HTML. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <textarea name="message"></textarea>
+    </form>
+
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -2,10 +2,13 @@
 import { ref } from 'vue'
 
 const submitted = ref(false)
+const submitting = ref(false)
 const error = ref('')
 
 const handleSubmit = async (e) => {
+  if (submitting.value) return
   error.value = ''
+  submitting.value = true
   const form = e.target
   const data = new FormData(form)
 
@@ -22,6 +25,8 @@ const handleSubmit = async (e) => {
     }
   } catch {
     error.value = 'Something went wrong. Try again later.'
+  } finally {
+    submitting.value = false
   }
 }
 </script>
@@ -175,11 +180,15 @@ const handleSubmit = async (e) => {
             ></textarea>
           </div>
 
-          <button type="submit" class="btn primary submit-btn">Send Message</button>
-          <p v-if="error" class="form-error">{{ error }}</p>
+          <button type="submit" class="btn primary submit-btn" :disabled="submitting">
+            {{ submitting ? 'Sending…' : 'Send Message' }}
+          </button>
+          <p v-if="error" class="form-error" role="alert">{{ error }}</p>
         </form>
 
-        <p v-else class="thanks reveal">Thanks for reaching out! I'll get back to you soon.</p>
+        <p v-else class="thanks" role="status">
+          Thanks for reaching out! I'll get back to you soon.
+        </p>
 
         <div class="contact-links reveal">
           <a href="mailto:ajaoolasco@gmail.com" class="btn primary">Send an Email</a>
@@ -332,6 +341,11 @@ const handleSubmit = async (e) => {
 
 .submit-btn {
   align-self: flex-start;
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 /* ─── Bottom links ─── */
