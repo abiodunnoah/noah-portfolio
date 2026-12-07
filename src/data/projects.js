@@ -1,4 +1,4 @@
-// Project data for the portfolio grid.
+﻿// Project data for the portfolio grid.
 // `featured` projects show by default; the rest appear behind the "Show all" toggle.
 // Swap `image` to null to render the gradient fallback cover.
 
@@ -10,7 +10,7 @@ export const projects = [
     tech: ['Vue 3', 'Pinia', 'Firebase', 'API'],
     liveLink: 'https://moviesdiscoveryapp.netlify.app/',
     codeLink: 'https://github.com/abiodunnoah/movie-discovery-app',
-    image: '/images/Movie Discovery.png',
+    image: '/images/Movie Discovery.webp',
     featured: true,
   },
   {
@@ -20,7 +20,7 @@ export const projects = [
     tech: ['Vue 3', 'Pinia', 'Firebase', 'CSS'],
     liveLink: 'https://shopc0-app.netlify.app/',
     codeLink: 'https://github.com/abiodunnoah/Shop.co',
-    image: '/images/ShopCo.png',
+    image: '/images/ShopCo.webp',
     featured: true,
   },
   {
@@ -70,7 +70,7 @@ export const projects = [
     tech: ['Vue 3', 'API', 'Suspense'],
     liveLink: 'https://weatherr-check-app.netlify.app/',
     codeLink: 'https://github.com/abiodunnoah/weather-app',
-    image: '/images/Weather App.png',
+    image: '/images/Weather App.webp',
     featured: false,
   },
   {
